@@ -10,16 +10,17 @@
 export const siteUrl = new URL(process.env.SITE_URL ?? "https://www.xwavy.com");
 
 /**
- * The portal (sign in, sign up) is a separate product. Set
- * PORTAL_URL to its address once it is live (e.g. https://app.xwavy.com);
- * until then it falls back to the current xwavy.com platform. If the new
- * portal names its pages differently, change the paths in `portalPaths`.
+ * The portal (sign in, sign up) is a separate product. It falls back to the
+ * portal's current server address; set PORTAL_URL once the portal has its own
+ * domain (e.g. https://app.xwavy.com). If the portal renames its pages, change
+ * the paths in `portalPaths`.
  */
-export const portalUrl = new URL(process.env.PORTAL_URL ?? "https://www.xwavy.com");
+export const portalUrl = new URL(process.env.PORTAL_URL ?? "http://52.66.255.41");
 
 const portalPaths = {
   signIn: "/login",
-  signUpInnovator: "/submit-idea",
+  /** The portal's sign-up page; visitors choose innovator or investor there. */
+  signUpInnovator: "/signup",
 } as const;
 
 /** Where the website hands visitors over to the portal; every button on the site follows these. */

@@ -32,13 +32,10 @@ All are read at build time: set them on the host, then rebuild.
 | `PORTAL_URL`                    | The portal's origin (sign in, sign up), e.g. `https://app.xwavy.com`. **Required before this site goes live on xwavy.com.**   |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Optional Google Analytics 4 ID (`G-…`). Unset: no analytics and no cookie banner. Set: GA loads only after the visitor accepts.               |
 
-`PORTAL_URL` falls back to the current xwavy.com, which is the right target
-while that platform is live and this site runs elsewhere. Once this site
-replaces xwavy.com, the fallback would point the site at itself: the proxy
-then skips its portal redirects (no loop), but every Sign in / Post your idea
-button would lead back here. The portal's page paths (`/login`,
-`/submit-idea`) are in `src/config/site.ts`; change them there if the
-new portal names them differently.
+`PORTAL_URL` falls back to the portal's current server, `http://52.66.255.41`.
+Set it once the portal has its own domain. The portal's page paths (`/login`,
+`/signup`) are in `src/config/site.ts`; change them there if the portal
+renames them.
 
 Old xwavy.com URLs are handled in `src/proxy.ts`: `/login`, `/signin`,
 `/signup` and `/submit-idea` go to the portal, `/investors` to
